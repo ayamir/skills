@@ -7,11 +7,12 @@ see [`SKILL.md`](SKILL.md); for install/deps/patches see
 
 ## The problem
 
-A headless remote dev box has no display server and no clipboard. An agent needs
-to turn a Herdr pane's terminal/log output into an image — as evidence for a
-ticket, a chat message, a review. Naively "screenshot" is impossible (no X, no
-Xvfb), and the image must eventually land on the *user's local machine* clipboard
-(here a Mac running the `tty7` terminal, connected over SSH).
+A headless remote dev box or local agent runner needs to turn terminal/log
+output (a **Tern** block, a **Herdr** pane, `--stdin`, or a `--file` log) into
+an image — as evidence for a ticket, a PR comment, a chat message, or a review.
+Naively "screenshot" is impossible on a headless box (no X, no Xvfb), and when
+requested the image can also land on the *user's local machine* clipboard (here
+a Mac running the `tty7` terminal, connected over SSH).
 
 So the real requirements, each of which turned out to be a distinct problem:
 

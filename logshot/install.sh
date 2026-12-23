@@ -172,4 +172,4 @@ done
 echo "font            ${FONT_PATH:-MISSING (run with FONT=1)}"
 echo "font family     ${FONT_FAMILY:-unknown}"
 echo
-echo "Done. Usage: logshot <pane-id>  |  logshot <pane-id> --png  |  logshot <pane-id> --clipboard"
+echo "Done. Usage: logshot <block-or-pane-id> --png  |  logshot --file out.log --png  |  cmd | logshot --stdin --png"
