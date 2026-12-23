@@ -324,10 +324,12 @@ svg_to_png() {
 }
 
 # If --png was requested and we produced an SVG, rasterize it to a crisp PNG at
-# high DPI (not a blurry upscale — the SVG is vector).
+# high DPI (not a blurry upscale — the SVG is vector) and remove the large
+# intermediate SVG (which embeds the full ~26 MB CJK font).
 if [[ "$fmt" == "png" && "$out" == *.svg ]]; then
   png="${out%.svg}.png"
   svg_to_png "$out" "$png"
+  rm -f "$out"
   out="$png"
 fi
 
